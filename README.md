@@ -1,58 +1,77 @@
-# JAM SDK Automated Installer
+# JAM SDK Learning Repository
 
-This repository provides a script that installs the Parity JAM SDK tooling.
+This is my **personal learning repository** for exploring and working with the JAM SDK (Just-in-Time Application Module SDK). This repository contains my own setup scripts for JAM development.
 
-The script is designed to work around common issues encountered when installing JAM tooling, especially those related to Rust nightly compatibility, rust-src availability, and stale toolchains.
+**Note:** This is a personal learning project. For the official JAM SDK setup script, please refer to the original repository.
 
-It is safe to run multiple times and suitable for developer machines, workshops, and academy environments.
+## Purpose
 
----
+This repository is for educational purposes - learning how to:
+- Set up a JAM SDK development environment
+- Build and deploy JAM services
+- Understand the JAM ecosystem and architecture
+- Experiment with JAM development tools
 
-## What this script does
+## What's Included
 
-The installer performs the following steps in order:
+### Setup Script
 
-1. Detects the operating system (macOS or Linux)
+The `jamsdk-preparation.sh` script automates the setup of a complete JAM SDK development environment:
 
-2. Installs Rust using rustup if it is not already installed  
-   - Installs rustup, cargo, and rustc  
-   - Sources the Cargo environment automatically
+1. **Rust Toolchain Setup**
+   - Installs rustup, cargo, and rustc if not present
+   - Automatically sources the Cargo environment
 
-3. Removes known stale JAM Rust toolchains  
-   - Removes older pinned nightlies that are known to break JAM builds  
-   - Clears any directory-level rustup overrides
+2. **Rust Nightly Configuration**
+   - Removes problematic old nightly toolchains
+   - Installs the latest Rust nightly with rust-src component
+   - Verifies rust-src is available (required for PVM builds)
 
-4. Installs the latest Rust nightly toolchain  
-   - Ensures the rust-src component is installed  
-   - Verifies that rust-src is available (required for PVM builds)
+3. **Cargo Tools**
+   - Installs cargo-clone for cloning crates
 
-5. Installs required Cargo tooling  
-   - cargo-clone
+4. **JAM SDK CLI Tools**
+   - `jam-pvm-build` - Builds JAM services for the PVM
+   - `jamt` - JAM testing and development tool
+   - `jamtop` - JAM monitoring and inspection tool
 
-6. Clones the jam-bootstrap-service repository  
-   - Skips cloning if the directory already exists
+All tools are installed using the nightly Rust toolchain with locked dependencies to ensure compatibility.
 
-7. Installs JAM CLI tooling using the nightly toolchain  
-   - jam-pvm-build  
-   - jamt  
-   - jamtop  
+**Note:** This script does not clone `jam-bootstrap-service`. If you need it, clone it separately from the official source using:
+```bash
+cargo clone jam-bootstrap-service
+```
 
-All JAM tools are installed using the active nightly toolchain and Cargo.lock files to ensure compatibility with current JAM and polkavm dependencies.
+## Supported Platforms
 
----
-
-## Supported platforms
-
-- macOS (Intel and Apple Silicon)
-- Linux (x86_64 and aarch64)
+- **macOS** (Intel and Apple Silicon)
+- **Linux** (x86_64 and aarch64)
 
 Windows is not currently supported.
 
----
+## Requirements
 
-## Usage
+- Internet connection
+- `curl` command-line tool
+- Administrator/sudo access (for installing Rust and tools)
 
-Clone the repository and run the installer:
+## Credits & Acknowledgments
 
-```bash
-./jamsdk-install.sh
+This setup script was inspired by the work of **Nikos** and the JAM SDK community. For the original setup script and official JAM SDK resources, please refer to:
+
+- [Original JAM SDK Setup Repository](https://github.com/wirednkod/JAMSDK-prep) by Niko
+- [JAM SDK Documentation](https://docs.jam.chain/)
+- [Parity JAM Repository](https://github.com/paritytech/polkajam)
+- [JAM Whitepaper](https://github.com/polkadot-fellows/RFCs/blob/main/text/0000-jam.md)
+
+## Notes
+
+- This script is safe to run multiple times
+- It will skip installation of tools that are already present
+- All installations use locked dependencies for reproducibility
+
+## License
+
+This is a **personal learning repository**. Use at your own discretion.
+
+This repository is for educational purposes only. For production use, please refer to the official JAM SDK resources and Niko's original repository.
